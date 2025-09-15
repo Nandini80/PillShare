@@ -13,10 +13,12 @@ const app = express()
 dotenv.config()
 
 // to run locally, comment out the cors ke andr ka part
-app.use(cors({
-  origin: "https://pillshare.vercel.app",
-  credentials: true
-}))
+app.use(
+  cors({
+    origin: "https://pillshare.vercel.app",
+    credentials: true,
+  })
+);
 
 app.use(express.json({ limit: "10mb" }))
 app.use(express.urlencoded({ extended: true, limit: "10mb" }))

@@ -5,6 +5,8 @@ const User = require("../models/User")
 exports.register = async (req, res) => {
   try {
     const { name, email, password, role } = req.body
+    const passwordRegex =
+      /^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*(),.?":{}|<>])[A-Za-z0-9!@#$%^&*(),.?":{}|<>]{8,}$/;
 
     const existingUser = await User.findOne({ email })
     if (existingUser) {
@@ -14,6 +16,12 @@ exports.register = async (req, res) => {
       })
     }
 
+    if (!passwordRegex.test(password)) {
+      return res.status(400).json({
+        success: false,
+        message: "Password must be at least 8 characters long and include uppercase letters, numbers, and special characters",
+      });
+    }
     const user = await User.create({
       name,
       email,
