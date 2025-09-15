@@ -15,7 +15,7 @@ dotenv.config()
 // to run locally, comment out the cors ke andr ka part
 app.use(
   cors({
-    origin: "https://pillshare.vercel.app/",
+    origin: "https://pillshare.vercel.app",
     credentials: true,
   })
 );
